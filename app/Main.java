@@ -1,67 +1,51 @@
 package app;
 
-import library.Book;
-import library.LibraryDesk;
+import animals.Animal;
+import animals.Dog;
+import animals.Cat;
 
 public class Main {
+	public static void main(String[] args) {
+		Animal[] animals = {
+			new Animal("Маркунянец", 35),
+			new Dog("Бобик", 45),
+			new Cat("Васечка")
+		};
 
-    public static void main(String[] args) {
-        if (args.length > 0 && args[0].equals("access")) {
-            accessExperiments();
-            return;
-        }
-        mainScenario();
-    }
+		for (Animal animal : animals) {
+			animal.printInfo();
+			animal.makeSound();
 
-    private static void mainScenario() {
-        Book hobbit1 = new Book("Хоббит", "Толкин");
-        Book hobbit2 = new Book("Хоббит", "Толкин");
-        Book island = LibraryDesk.prepareBook("Остров сокровищ", "Стивенсон", "B-003", "A2");
-        Book demo = Book.createDemo();
+			int games = 0;
+			while (animal.play()) {
+				games++;
+			}
 
-        System.out.println("=== Шаг 1: все книги ===");
-        hobbit1.printInfo();
-        hobbit2.printInfo();
-        island.printInfo();
-        demo.printInfo();
-        System.out.println("Создано объектов: " + Book.getCreatedCount());
+			animal.feed(25);
+			animal.rest();
 
-        System.out.println("\n=== Шаг 2: выдача первого экземпляра ===");
-        System.out.println("borrow() #1 первого: " + hobbit1.borrow());
-        System.out.println("borrow() #2 первого: " + hobbit1.borrow());
+			System.out.println(games);
+			animal.printInfo();
+		}
 
-        System.out.println("\n=== Шаг 3: состояние двух экземпляров ===");
-        hobbit1.printInfo();
-        hobbit2.printInfo();
+		Animal overfed = new Animal("Толстяк", 90);
+		overfed.feed(30);
+		System.out.println(overfed.getEnergy());
 
-        System.out.println("\n=== Шаг 4: выдача второго экземпляра ===");
-        System.out.println("borrow() второго: " + hobbit2.borrow());
+		Animal picky = new Animal("Нехочуха", 60);
+		picky.feed(-15);
+		picky.feed(0);
+		System.out.println(picky.getEnergy());
 
-        System.out.println("\n=== Шаг 5: возврат первого экземпляра ===");
-        System.out.println("giveBack() #1 первого: " + hobbit1.giveBack());
-        System.out.println("giveBack() #2 первого: " + hobbit1.giveBack());
+		Dog tiredDog = new Dog("Рекс", 20);
+		boolean firstPlay = tiredDog.play();
+		int energyAfterFirst = tiredDog.getEnergy();
+		boolean secondPlay = tiredDog.play();
+		System.out.println("" + firstPlay + energyAfterFirst + secondPlay);
 
-        System.out.println("\n=== Шаг 6: состояние двух экземпляров ===");
-        hobbit1.printInfo();
-        hobbit2.printInfo();
-
-        Book sameBook = hobbit1;
-
-        System.out.println("\n=== Шаг 8: две ссылки на один объект ===");
-        System.out.println("borrow() через sameBook: " + sameBook.borrow());
-        System.out.println("borrow() через hobbit1:  " + hobbit1.borrow());
-
-        System.out.println("\n=== Шаг 9: счетчик ===");
-        System.out.println("Создано объектов: " + Book.getCreatedCount());
-    }
-
-    private static void accessExperiments() {
-        Book b = new Book("Название", "Автор");
-        System.out.println(b.author);
-        b.printInfo();
-        new Book("Название", "Автор");
-
-        Book.checkAccessInside();
-        LibraryDesk.checkAccess();
-    }
+		Dog dog1 = new Dog("Барбос", 50);
+		Dog dog2 = new Dog("Тузик", 50);
+		dog1.play();
+		System.out.println(dog1.getEnergy()+ dog2.getEnergy());
+	}
 }
